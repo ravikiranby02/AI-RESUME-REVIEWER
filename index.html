@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Reviewer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-file-alt"></i> AI Resume Reviewer</h1>
+        <button id="theme-toggle">🌙</button>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <h2>Enhance Your Resume with AI</h2>
+            <p>Upload your resume to get instant feedback, scoring, and suggestions to improve your chances of landing your dream job.</p>
+            <div class="feature-badges">
+                <span class="feature-badge"><i class="fas fa-star"></i> Score Analysis</span>
+                <span class="feature-badge"><i class="fas fa-magic"></i> AI Rewrite</span>
+                <span class="feature-badge"><i class="fas fa-briefcase"></i> Job Matching</span>
+                <span class="feature-badge"><i class="fas fa-graduation-cap"></i> Skill Development</span>
+            </div>
+        </section>
+
+        <section class="upload-section">
+            <div class="upload-container">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <h3>Upload Your Resume</h3>
+                <p>Supported formats: PDF, DOCX</p>
+                <input type="file" id="resume-upload" accept=".pdf,.docx" hidden>
+                <button id="upload-btn" class="btn primary-btn">Select File</button>
+                <p id="file-name" class="file-name"></p>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <h3>Upload</h3>
+                    <p>Upload your resume in PDF or DOCX format</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Analysis</h3>
+                    <p>Our AI analyzes your resume content and structure</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Get Score</h3>
+                    <p>Receive a detailed score and analysis</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <h3>Improve</h3>
+                    <p>Get AI suggestions to enhance your resume</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section" id="results-section" style="display: none;">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="score">Score & Analysis</button>
+                <button class="tab-btn" data-tab="rewrite">AI Rewrite</button>
+                <button class="tab-btn" data-tab="jobs">Job Matches</button>
+                <button class="tab-btn" data-tab="courses">Recommended Courses</button>
+            </div>
+            
+            <div class="upload-another-container">
+                <button id="upload-another-btn" class="btn primary-btn"><i class="fas fa-upload"></i> Upload Another Resume</button>
+            </div>
+            
+            <div class="tab-content">
+                <div class="tab-pane active" id="score-tab">
+                    <div class="score-container">
+                        <div class="score-circle">
+                            <span id="resume-score">0</span>
+                            <span class="score-label">/100</span>
+                        </div>
+                    </div>
+                    <div class="analysis-container">
+                        <h3>Resume Analysis</h3>
+                        <div class="analysis-item">
+                            <h4>Content Quality</h4>
+                            <div class="progress-bar">
+                                <div class="progress" id="content-quality" style="width: 0%"></div>
+                            </div>
+                            <p class="analysis-feedback" id="content-feedback">No data available</p>
+                        </div>
+                        <div class="analysis-item">
+                            <h4>Keyword Optimization</h4>
+                            <div class="progress-bar">
+                                <div class="progress" id="keyword-optimization" style="width: 0%"></div>
+                            </div>
+                            <p class="analysis-feedback" id="keyword-feedback">No data available</p>
+                        </div>
+                        <div class="analysis-item">
+                            <h4>Format & Structure</h4>
+                            <div class="progress-bar">
+                                <div class="progress" id="format-structure" style="width: 0%"></div>
+                            </div>
+                            <p class="analysis-feedback" id="format-feedback">No data available</p>
+                        </div>
+                        <div class="analysis-item">
+                            <h4>Overall Impression</h4>
+                            <div class="progress-bar">
+                                <div class="progress" id="overall-impression" style="width: 0%"></div>
+                            </div>
+                            <p class="analysis-feedback" id="impression-feedback">No data available</p>
+                        </div>
+                    </div>
+                    <div class="improvement-tips">
+                        <h3>Improvement Tips</h3>
+                        <ul id="improvement-tips-list">
+                            <li>Upload your resume to get personalized improvement tips.</li>
+                        </ul>
+                    </div>
+                    <div class="analysis-item">
+                        <h3>Detected Skills</h3>
+                        <ul id="skills-list">
+                            <li>No skills detected yet.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="rewrite-tab">
+                    <div class="rewrite-container">
+                        <h3>AI-Enhanced Resume</h3>
+                        <p class="info-text">Our AI has analyzed your resume and created an enhanced version to improve your chances of getting noticed by recruiters.</p>
+                        <div class="rewrite-content" id="rewrite-content">
+                            <p>Upload your resume to see the AI-enhanced version.</p>
+                        </div>
+                        <!-- Removed separate buttons as they're now added dynamically in JavaScript -->
+                        <div class="rewrite-actions" style="display: none;">
+                            <button class="btn primary-btn" id="download-rewrite">Download Enhanced Resume</button>
+                            <button class="btn secondary-btn" id="copy-rewrite">Copy to Clipboard</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="jobs-tab">
+                    <div class="jobs-container">
+                        <h3>Recommended Job Roles & Companies</h3>
+                        <p class="info-text">Based on your resume, these are the job roles and companies that match your skills and experience.</p>
+                        <div class="job-filters">
+                            <select id="job-location-filter">
+                                <option value="all">All Locations</option>
+                                <option value="remote">Remote Only</option>
+                                <option value="hybrid">Hybrid</option>
+                                <option value="onsite">On-site</option>
+                            </select>
+                            <select id="job-match-filter">
+                                <option value="all">All Matches</option>
+                                <option value="90">90%+ Match</option>
+                                <option value="80">80%+ Match</option>
+                                <option value="70">70%+ Match</option>
+                            </select>
+                        </div>
+                        <div class="job-matches" id="job-matches">
+                            <p>Upload your resume to see job matches.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="courses-tab">
+                    <div class="courses-container">
+                        <h3>Recommended Courses</h3>
+                        <p class="info-text">Enhance your skills with these recommended courses based on your resume and industry trends.</p>
+                        <div class="course-filters">
+                            <select id="course-category-filter">
+                                <option value="all">All Categories</option>
+                                <option value="technical">Technical Skills</option>
+                                <option value="soft">Soft Skills</option>
+                                <option value="leadership">Leadership</option>
+                            </select>
+                        </div>
+                        <div class="course-recommendations" id="course-recommendations">
+                            <p>Upload your resume to see course recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <h2>What Our Users Say</h2>
+            <div class="testimonial-container">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"The AI Resume Reviewer helped me improve my resume and land interviews at top tech companies. The job matching feature was spot on!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/50" alt="User" class="testimonial-avatar">
+                        <div>
+                            <h4>Sarah Johnson</h4>
+                            <p>Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"I was struggling to get callbacks until I used this tool. The AI rewrite made my resume stand out, and I got 3 interviews in the first week!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/50" alt="User" class="testimonial-avatar">
+                        <div>
+                            <h4>Michael Chen</h4>
+                            <p>Data Analyst</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"The course recommendations were exactly what I needed to fill the skill gaps in my resume. Now I'm much more confident in my job search."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/50" alt="User" class="testimonial-avatar">
+                        <div>
+                            <h4>Emily Rodriguez</h4>
+                            <p>Marketing Specialist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3><i class="fas fa-file-alt"></i> AI Resume Reviewer</h3>
+                    <p>Enhance your career prospects with AI-powered resume analysis and improvement.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-envelope"></i> vishwanathreddy3345@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 8217544925</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AI Resume Reviewer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
